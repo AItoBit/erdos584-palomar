@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 584: counterexample to the unrestricted first clause"
+  description: >-
+    This formalizes a negative answer to the literal first question of Erdős
+    Problem 584 when the density is allowed to depend on n with no lower floor.
+    The affine point-line incidence graph over the prime field with p elements
+    has at least p cubed edges on 2p squared vertices and no four-cycle.
+    Every internally strongly six-cycle-connected subgraph therefore has at
+    most one edge, while the proposed lower bound can grow without bound.
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C38"]
+sources:
+  - title: "Erdős Problems, Problem 584"
+    type: "web post"
+    id: "https://www.erdosproblems.com/584"
+    relationship: "formalizes"
+  - title: "Projective-plane obstruction in review of Formal Conjectures PR #7134"
+    type: "conversation"
+    id: "https://github.com/google-deepmind/formal-conjectures/pull/7134#pullrequestreview-5582958658"
+    relationship: "adapts"
+    note: "The reviewer identifies the same obstruction using a projective plane. This proof uses an elementary affine incidence graph."
+status:
+  scope: "First clause only, with no density floor and internal witness cycles. No claim about the fixed-density or general sparse-density versions, the second clause, or an ambient-witness version."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "AI-developed Lean proof with pinned local builds and axiom checks."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud computer"
+      prompting_notes: "Use the exact Formal Conjectures statement surface and a finite-field incidence construction."
+  spend_usd: "not tracked"
+  notes: "The reviewer supplied the mathematical obstruction; the package uses an AI-developed Lean proof of an affine version."
+fidelity:
+  divergences: "Only the literal unrestricted reading of part (i) with internal cycles is formalized. We reuse its exact graph and cycle predicates from PR #7134."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The reviewer independently described a projective-plane counterexample. No independent human review of the affine Lean artifact is claimed."
+alignment:
+  namespace: "Erdos584"
+  statements:
+    - source: "Erdős Problem 584, unrestricted first clause"
+      lean: "Erdos584.erdos_584.parts.i"
+      module: "Solution"
+      status: "proved"
+      note: "Negates the exact universal density statement from Formal Conjectures PR #7134."
+acknowledgements: "Lean, Mathlib, Formal Conjectures authors, and veljjanoski for the projective-plane obstruction."
